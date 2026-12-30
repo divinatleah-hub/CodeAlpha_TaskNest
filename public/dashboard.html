@@ -1,0 +1,283 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskNest - Dashboard</title>
+    <link rel="stylesheet" href="/style.css?v=7">
+</head>
+
+<body class="dashboard-body">
+
+    <div class="background-circle circle-one"></div>
+    <div class="background-circle circle-two"></div>
+    <div class="background-circle circle-three"></div>
+
+    <div class="dashboard-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">TaskNest<span>.</span></div>
+
+            <p class="sidebar-tagline">
+                Plan. Organize. Collaborate.
+            </p>
+
+            <nav class="sidebar-nav">
+                <a href="/dashboard.html" class="nav-link active">▦ Dashboard</a>
+                <a href="#projects-section" class="nav-link">▣ My Projects</a>
+                <a href="#tasks-section" class="nav-link">✓ My Tasks</a>
+                <a href="/profile.html" class="nav-link">👤 My Profile</a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>WORKSPACE</p>
+                <h4>Personal Workspace</h4>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="dashboard-main">
+
+            <!-- HEADER -->
+            <header class="dashboard-header">
+                <div>
+                    <p class="welcome-text">YOUR WORKSPACE</p>
+                    <h1>Project Dashboard</h1>
+                    <p class="header-subtitle">
+                        Manage your projects and stay organized.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+
+                    <div class="notification-wrapper">
+                        <button type="button"
+                            class="notification-btn"
+                            id="notification-btn"
+                            aria-label="Notifications">
+
+                            <span class="bell-icon">♧</span>
+
+                            <span class="notification-count"
+                                id="notification-count"
+                                style="display:none;">0</span>
+                        </button>
+
+                        <div class="notification-panel"
+                            id="notification-panel"
+                            style="display:none;">
+
+                            <div class="notification-panel-header">
+                                <div>
+                                    <h3>Notifications</h3>
+                                    <p>Stay updated with your workspace</p>
+                                </div>
+                            </div>
+
+                            <div class="notification-list"
+                                id="notification-list">
+                                <p class="notification-empty">
+                                    Loading notifications...
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="logout-btn" onclick="logout()">
+                        Logout
+                    </button>
+                </div>
+            </header>
+
+            <!-- SUMMARY CARDS -->
+            <section class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="summary-icon purple">▦</div>
+                    <p>Total Projects</p>
+                    <h2 id="total-projects">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon blue">✓</div>
+                    <p>Active Projects</p>
+                    <h2 id="active-projects">0</h2>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon orange">✦</div>
+                    <p>Workspace</p>
+                    <h2>My Space</h2>
+                </div>
+
+            </section>
+
+            <!-- PROJECT SECTION -->
+            <section class="projects-section" id="projects-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Projects</h2>
+                        <p>All your projects in one place.</p>
+                    </div>
+
+                    <button class="create-project-btn"
+                        onclick="openProjectForm()">
+                        + Create Project
+                    </button>
+                </div>
+
+                <div class="project-form-card"
+                    id="project-form-card"
+                    style="display:none;">
+
+                    <h3 id="form-title">Create New Project</h3>
+
+                    <form id="project-form">
+
+                        <div class="form-group">
+                            <label for="project-name">Project Name</label>
+                            <input type="text" id="project-name"
+                                placeholder="Enter project name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="project-description">Description</label>
+                            <textarea id="project-description"
+                                placeholder="Describe your project"></textarea>
+                        </div>
+
+                        <button type="submit" id="project-submit-btn">
+                            Create Project
+                        </button>
+
+                        <button type="button" class="cancel-btn"
+                            onclick="closeProjectForm()">
+                            Cancel
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="project-grid" id="project-list">
+                    <p class="loading-text">Loading projects...</p>
+                </div>
+
+            </section>
+
+            <!-- TASK MANAGEMENT -->
+            <section class="projects-section" id="tasks-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Task Management</h2>
+                        <p>Create, organize and track your tasks.</p>
+                    </div>
+
+                    <button class="create-project-btn"
+                        onclick="openTaskForm()">
+                        + Create Task
+                    </button>
+                </div>
+
+                <!-- TASK FORM -->
+                <div class="project-form-card"
+                    id="task-form-card"
+                    style="display:none;">
+
+                    <h3 id="task-form-title">Create New Task</h3>
+
+                    <form id="task-form">
+
+                        <div class="form-group">
+                            <label for="task-project">Select Project</label>
+
+                            <select id="task-project" required>
+                                <option value="">Select a project</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-title">Task Title</label>
+
+                            <input type="text" id="task-title"
+                                placeholder="Enter task title" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-description">Description</label>
+
+                            <textarea id="task-description"
+                                placeholder="Describe your task"></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+
+                            <select id="task-priority" required>
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+
+                        <!-- ASSIGN TO -->
+                        <div class="form-group">
+                            <label for="task-assigned-to">Assign To</label>
+
+                            <select id="task-assigned-to">
+                                <option value="">Unassigned</option>
+                            </select>
+                        </div>
+
+                        <!-- TASK STATUS -->
+                        <div class="form-group"
+                            id="task-status-group"
+                            style="display:none;">
+
+                            <label for="task-status">Status</label>
+
+                            <select id="task-status">
+                                <option value="todo">To Do</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="completed">Completed</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="task-due-date">Due Date</label>
+
+                            <input type="date" id="task-due-date">
+                        </div>
+
+                        <button type="submit" id="task-submit-btn">
+                            Create Task
+                        </button>
+
+                        <button type="button" class="cancel-btn"
+                            onclick="closeTaskForm()">
+                            Cancel
+                        </button>
+
+                    </form>
+                </div>
+
+                <!-- TASK LIST -->
+                <div class="project-grid" id="task-list">
+                    <p class="loading-text">
+                        Select a project to view tasks.
+                    </p>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/dashboard.js?v=3"></script>
+
+</body>
+</html>
